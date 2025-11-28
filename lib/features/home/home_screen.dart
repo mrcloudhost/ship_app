@@ -42,188 +42,197 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: Colors.white,
       appBar: AppBar(
+        elevation: 0,
+        backgroundColor: Colors.white,
         title: const Text(
-          "Dashboard Kapal",
-          style: TextStyle(color: Colors.white),
+          "WeFleet",
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            fontSize: 24,
+            letterSpacing: -0.5,
+          ),
         ),
-        backgroundColor: Colors.blue[900],
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout, color: Colors.white),
+            icon: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.grey[100],
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(Icons.logout, color: Colors.black, size: 20),
+            ),
             onPressed: _handleLogout,
             tooltip: "Keluar",
           ),
+          const SizedBox(width: 8),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header Sambutan
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.blueAccent,
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.blue.withOpacity(0.3),
-                    blurRadius: 8,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Row(
-                children: [
-                  const CircleAvatar(
-                    backgroundColor: Colors.white,
-                    radius: 30,
-                    child: Icon(Icons.person, size: 35, color: Colors.blue),
-                  ),
-                  const SizedBox(width: 16),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        "Selamat Datang,",
-                        style: TextStyle(color: Colors.white70, fontSize: 14),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header Sambutan
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 60,
+                      height: 60,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      Text(
-                        "Role: $_userRole",
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      child: const Icon(
+                        Icons.person_rounded,
+                        size: 32,
+                        color: Colors.black,
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Selamat Datang",
+                            style: TextStyle(
+                              color: Colors.grey[400],
+                              fontSize: 13,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            _userRole,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: -0.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-            const Text(
-              "Menu Utama",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 16),
+              const SizedBox(height: 32),
 
-            // Grid Menu
-            Expanded(
-              child: GridView.count(
-                crossAxisCount: 2, // 2 Kolom
-                crossAxisSpacing: 16,
-                mainAxisSpacing: 16,
-                childAspectRatio: 1.1, // Agar kotak agak lebar
+              const Text(
+                "Menu Utama",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                  letterSpacing: -0.5,
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Grid Menu
+              GridView.count(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                crossAxisCount: 2,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 1.0,
                 children: [
                   _buildMenuCard(
                     context,
                     title: "Perawatan",
-                    icon: Icons.build_circle,
-                    color: Colors.orange,
-                    route: "/maintenance", // CNM-039
+                    icon: Icons.build_circle_outlined,
+                    route: "/maintenance",
                   ),
                   _buildMenuCard(
                     context,
                     title: "Kerusakan",
                     icon: Icons.warning_amber_rounded,
-                    color: Colors.redAccent,
-                    route: "/damage", // CNM-040 & 041
+                    route: "/damage",
                   ),
                   _buildMenuCard(
                     context,
                     title: "Permintaan Barang",
-                    icon: Icons.inventory_2,
-                    color: Colors.green,
-                    route: "/supply", // CNM-080
+                    icon: Icons.inventory_2_outlined,
+                    route: "/supply",
                   ),
                   _buildMenuCard(
                     context,
-                    title: "Ijin Kerja (Safety)",
-                    icon: Icons.health_and_safety,
-                    color: Colors.blue,
-                    route: "/safety", // CNM-042 & 047
+                    title: "Ijin Kerja",
+                    icon: Icons.health_and_safety_outlined,
+                    route: "/safety",
                   ),
                   _buildMenuCard(
                     context,
                     title: "Inspeksi 3 Bulanan",
-                    icon: Icons.fact_check,
-                    color: Colors.purple,
-                    route: "/inspection", // CNM-020/021
+                    icon: Icons.fact_check_outlined,
+                    route: "/inspection",
                   ),
                   _buildMenuCard(
                     context,
                     title: "Operasional & BBM",
-                    icon: Icons.directions_boat_filled,
-                    color: Colors.teal,
-                    route: "/operation", // CNM-024 Voyage & Bunker
+                    icon: Icons.directions_boat_outlined,
+                    route: "/operation",
                   ),
                   _buildMenuCard(
                     context,
                     title: "Manajemen Kru",
-                    icon: Icons.groups,
-                    color: Colors.indigo,
-                    route: "/crew", // CNM-034/036
+                    icon: Icons.groups_outlined,
+                    route: "/crew",
                   ),
                   _buildMenuCard(
                     context,
                     title: "Laporan Insiden",
-                    icon: Icons.emergency,
-                    color: Colors.red[900]!,
-                    route: "/incident", // CNM-002
+                    icon: Icons.emergency_outlined,
+                    route: "/incident",
                   ),
                   _buildMenuCard(
                     context,
                     title: "Garbage Record",
-                    icon: Icons.delete,
-                    color: Colors.brown,
+                    icon: Icons.delete_outline,
                     route: "/garbage",
                   ),
                   _buildMenuCard(
                     context,
                     title: "Harian Dek",
                     icon: Icons.playlist_add_check,
-                    color: Colors.blueAccent,
                     route: "/daily-check",
                   ),
                   _buildMenuCard(
                     context,
-                    title: "Latihan Darurat", // Drill
-                    icon: Icons.run_circle,
-                    color: Colors.deepOrange,
-                    route: "/drill/new", // <-- Arahkan ke form baru
+                    title: "Latihan Darurat",
+                    icon: Icons.run_circle_outlined,
+                    route: "/drill/new",
                   ),
-
-                  _buildMenuCard(
-                    context,
-                    title: "Persetujuan (Master)",
-                    icon: Icons.approval,
-                    color: Colors.amber[800]!, // Warna Emas/Amber biar beda
-                    route: "/approval", // <--- Rute ke halaman ApprovalScreen
-                  ),
-
                   _buildMenuCard(
                     context,
                     title: "Sertifikat & Survey",
-                    icon: Icons.card_membership,
-                    color: Colors.cyan[800]!,
+                    icon: Icons.card_membership_outlined,
                     route: "/certificate",
                   ),
-
                   _buildMenuCard(
                     context,
-                    title: "Persetujuan (Master)",
-                    icon: Icons.approval,
-                    color: Colors.amber[800]!, // Warna Emas/Amber biar beda
-                    route: "/approval", // <--- Rute ke halaman ApprovalScreen
+                    title: "Persetujuan",
+                    icon: Icons.approval_outlined,
+                    route: "/approval",
                   ),
                 ],
               ),
-            ),
-          ],
+              const SizedBox(height: 20),
+            ],
+          ),
         ),
       ),
     );
@@ -233,39 +242,62 @@ class _HomeScreenState extends State<HomeScreen> {
     BuildContext context, {
     required String title,
     required IconData icon,
-    required Color color,
     required String route,
   }) {
     return Card(
-      elevation: 4,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Colors.grey[200]!, width: 1),
+      ),
+      color: Colors.white,
       child: InkWell(
         onTap: () {
-          // Jika route ada isinya, pindah halaman. Jika tidak, tampilkan pesan.
           if (route.isNotEmpty) {
             context.push(route);
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text("Fitur $title akan segera hadir!")),
+              SnackBar(
+                content: Text("Fitur $title akan segera hadir!"),
+                backgroundColor: Colors.grey[900],
+                behavior: SnackBarBehavior.floating,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
             );
           }
         },
         borderRadius: BorderRadius.circular(16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CircleAvatar(
-              backgroundColor: color.withOpacity(0.1),
-              radius: 30,
-              child: Icon(icon, size: 30, color: color),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: Colors.grey[100],
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(icon, size: 28, color: Colors.black),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                  color: Colors.black,
+                  height: 1.3,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

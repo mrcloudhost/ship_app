@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../data/maintenance_service.dart';
-import '../../../shared/image_input_widget.dart'; // <--- Import Widget Foto
+import '../../../shared/image_input_widget.dart';
 
 class MaintenanceFormScreen extends StatefulWidget {
   const MaintenanceFormScreen({super.key});
@@ -21,7 +21,7 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
   String _spareParts = '-';
   String _quantity = '-';
   String _result = 'Baik';
-  String _photoUrl = ''; // <--- Variabel Foto
+  String _photoUrl = '';
 
   TimeOfDay? _startTime;
   TimeOfDay? _endTime;
@@ -32,6 +32,18 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
     final TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.now(),
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: const ColorScheme.light(
+              primary: Colors.black,
+              onPrimary: Colors.white,
+              onSurface: Colors.black,
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
     if (picked != null) {
       setState(() {
@@ -52,7 +64,14 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
 
     if (_startTime == null || _endTime == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Jam Mulai dan Selesai harus diisi")),
+        SnackBar(
+          content: const Text("Jam Mulai dan Selesai harus diisi"),
+          backgroundColor: Colors.grey[900],
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
       );
       return;
     }
@@ -68,7 +87,7 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
       "start_time": _startController.text,
       "end_time": _endController.text,
       "result": _result,
-      "photo_url": _photoUrl, // <--- Kirim URL Foto
+      "photo_url": _photoUrl,
       "date": DateTime.now().toUtc().toIso8601String(),
     };
 
@@ -79,26 +98,53 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
 
     if (success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Laporan Perawatan Berhasil Disimpan!")),
+        SnackBar(
+          content: const Text("Laporan Perawatan Berhasil Disimpan!"),
+          backgroundColor: Colors.black,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
       );
       context.pop();
     } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Gagal menyimpan laporan.")));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text("Gagal menyimpan laporan."),
+          backgroundColor: Colors.grey[900],
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text("Input Laporan Perawatan"),
-        backgroundColor: Colors.orange,
-        foregroundColor: Colors.white,
+        elevation: 0,
+        backgroundColor: Colors.white,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => context.pop(),
+        ),
+        title: const Text(
+          "Input Laporan Perawatan",
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+            letterSpacing: -0.5,
+          ),
+        ),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
           child: Column(
@@ -107,38 +153,138 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
               // 1. Departemen
               const Text(
                 "Departemen",
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  color: Colors.black,
+                ),
               ),
-              Row(
-                children: [
-                  Expanded(
-                    child: RadioListTile<String>(
-                      title: const Text('DECK'),
-                      value: 'DECK',
-                      groupValue: _department,
-                      activeColor: Colors.orange,
-                      onChanged: (val) => setState(() => _department = val!),
+              const SizedBox(height: 12),
+              Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey[300]!),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => setState(() => _department = 'DECK'),
+                        borderRadius: const BorderRadius.horizontal(
+                          left: Radius.circular(12),
+                        ),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          decoration: BoxDecoration(
+                            color: _department == 'DECK'
+                                ? Colors.black
+                                : Colors.transparent,
+                            borderRadius: const BorderRadius.horizontal(
+                              left: Radius.circular(12),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                _department == 'DECK'
+                                    ? Icons.radio_button_checked
+                                    : Icons.radio_button_unchecked,
+                                color: _department == 'DECK'
+                                    ? Colors.white
+                                    : Colors.grey[400],
+                                size: 20,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                'DECK',
+                                style: TextStyle(
+                                  color: _department == 'DECK'
+                                      ? Colors.white
+                                      : Colors.grey[700],
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: RadioListTile<String>(
-                      title: const Text('ENGINE'),
-                      value: 'ENGINE',
-                      groupValue: _department,
-                      activeColor: Colors.orange,
-                      onChanged: (val) => setState(() => _department = val!),
+                    Container(width: 1, height: 50, color: Colors.grey[300]),
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => setState(() => _department = 'ENGINE'),
+                        borderRadius: const BorderRadius.horizontal(
+                          right: Radius.circular(12),
+                        ),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          decoration: BoxDecoration(
+                            color: _department == 'ENGINE'
+                                ? Colors.black
+                                : Colors.transparent,
+                            borderRadius: const BorderRadius.horizontal(
+                              right: Radius.circular(12),
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                _department == 'ENGINE'
+                                    ? Icons.radio_button_checked
+                                    : Icons.radio_button_unchecked,
+                                color: _department == 'ENGINE'
+                                    ? Colors.white
+                                    : Colors.grey[400],
+                                size: 20,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                'ENGINE',
+                                style: TextStyle(
+                                  color: _department == 'ENGINE'
+                                      ? Colors.white
+                                      : Colors.grey[700],
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              const Divider(),
+              const SizedBox(height: 24),
 
               // 2. Lokasi & Uraian
               TextFormField(
-                decoration: const InputDecoration(
+                style: const TextStyle(fontSize: 15),
+                decoration: InputDecoration(
                   labelText: "Nama Bagian / Posisi",
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.location_on),
+                  labelStyle: const TextStyle(color: Colors.grey),
+                  prefixIcon: const Icon(
+                    Icons.location_on_outlined,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.black, width: 2),
+                  ),
                 ),
                 validator: (val) => val!.isEmpty ? 'Wajib diisi' : null,
                 onSaved: (val) => _location = val!,
@@ -146,10 +292,28 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
               const SizedBox(height: 16),
 
               TextFormField(
-                decoration: const InputDecoration(
+                style: const TextStyle(fontSize: 15),
+                decoration: InputDecoration(
                   labelText: "Uraian Kerja Perawatan",
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.work),
+                  labelStyle: const TextStyle(color: Colors.grey),
+                  prefixIcon: const Icon(
+                    Icons.work_outline,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.black, width: 2),
+                  ),
                 ),
                 maxLines: 3,
                 validator: (val) => val!.isEmpty ? 'Wajib diisi' : null,
@@ -163,9 +327,27 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
                   Expanded(
                     flex: 2,
                     child: TextFormField(
-                      decoration: const InputDecoration(
+                      style: const TextStyle(fontSize: 15),
+                      decoration: InputDecoration(
                         labelText: "Suku Cadang",
-                        border: OutlineInputBorder(),
+                        labelStyle: const TextStyle(color: Colors.grey),
+                        filled: true,
+                        fillColor: Colors.grey[50],
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: Colors.grey[300]!),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: Colors.grey[300]!),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: Colors.black,
+                            width: 2,
+                          ),
+                        ),
                       ),
                       onSaved: (val) => _spareParts = val!.isEmpty ? '-' : val,
                     ),
@@ -174,9 +356,27 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
                   Expanded(
                     flex: 1,
                     child: TextFormField(
-                      decoration: const InputDecoration(
+                      style: const TextStyle(fontSize: 15),
+                      decoration: InputDecoration(
                         labelText: "Jml/Satuan",
-                        border: OutlineInputBorder(),
+                        labelStyle: const TextStyle(color: Colors.grey),
+                        filled: true,
+                        fillColor: Colors.grey[50],
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: Colors.grey[300]!),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: Colors.grey[300]!),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: Colors.black,
+                            width: 2,
+                          ),
+                        ),
                       ),
                       onSaved: (val) => _quantity = val!.isEmpty ? '-' : val,
                     ),
@@ -192,10 +392,31 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
                     child: TextFormField(
                       controller: _startController,
                       readOnly: true,
-                      decoration: const InputDecoration(
+                      style: const TextStyle(fontSize: 15),
+                      decoration: InputDecoration(
                         labelText: "Jam Mulai",
-                        border: OutlineInputBorder(),
-                        suffixIcon: Icon(Icons.access_time),
+                        labelStyle: const TextStyle(color: Colors.grey),
+                        suffixIcon: const Icon(
+                          Icons.access_time_outlined,
+                          color: Colors.black,
+                        ),
+                        filled: true,
+                        fillColor: Colors.grey[50],
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: Colors.grey[300]!),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: Colors.grey[300]!),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: Colors.black,
+                            width: 2,
+                          ),
+                        ),
                       ),
                       onTap: () => _selectTime(context, true),
                     ),
@@ -205,10 +426,31 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
                     child: TextFormField(
                       controller: _endController,
                       readOnly: true,
-                      decoration: const InputDecoration(
+                      style: const TextStyle(fontSize: 15),
+                      decoration: InputDecoration(
                         labelText: "Jam Selesai",
-                        border: OutlineInputBorder(),
-                        suffixIcon: Icon(Icons.access_time_filled),
+                        labelStyle: const TextStyle(color: Colors.grey),
+                        suffixIcon: const Icon(
+                          Icons.access_time_filled,
+                          color: Colors.black,
+                        ),
+                        filled: true,
+                        fillColor: Colors.grey[50],
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: Colors.grey[300]!),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: Colors.grey[300]!),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                            color: Colors.black,
+                            width: 2,
+                          ),
+                        ),
                       ),
                       onTap: () => _selectTime(context, false),
                     ),
@@ -220,10 +462,28 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
               // 5. Penilaian
               DropdownButtonFormField<String>(
                 value: _result,
-                decoration: const InputDecoration(
+                style: const TextStyle(fontSize: 15, color: Colors.black),
+                decoration: InputDecoration(
                   labelText: "Hasil Penilaian",
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.assignment_turned_in),
+                  labelStyle: const TextStyle(color: Colors.grey),
+                  prefixIcon: const Icon(
+                    Icons.assignment_turned_in_outlined,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.black, width: 2),
+                  ),
                 ),
                 items: ['Baik', 'Buruk', 'Perlu Perbaikan Lanjut'].map((
                   String value,
@@ -237,32 +497,55 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
               ),
               const SizedBox(height: 24),
 
-              // 6. Foto (BARU)
+              // 6. Foto
               const Text(
-                "Dokumentasi Pekerjaan:",
-                style: TextStyle(fontWeight: FontWeight.bold),
+                "Dokumentasi Pekerjaan",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  color: Colors.black,
+                ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
               ImageInputWidget(
                 onImageUploaded: (url) {
                   setState(() => _photoUrl = url);
                 },
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 32),
 
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 54,
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _handleSubmit,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.orange,
+                    backgroundColor: Colors.black,
                     foregroundColor: Colors.white,
+                    disabledBackgroundColor: Colors.grey[400],
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                   child: _isLoading
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text("SIMPAN LAPORAN"),
+                      ? const SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2.5,
+                          ),
+                        )
+                      : const Text(
+                          "SIMPAN LAPORAN",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 1,
+                          ),
+                        ),
                 ),
               ),
             ],

@@ -41,45 +41,114 @@ class _GarbageFormScreenState extends State<GarbageFormScreen> {
     setState(() => _isLoading = false);
 
     if (success && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Log Sampah Tersimpan!")));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text("Log Sampah Tersimpan!"),
+          backgroundColor: Colors.black,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      );
       context.pop();
     } else {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Gagal menyimpan.")));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text("Gagal menyimpan."),
+          backgroundColor: Colors.grey[900],
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text("Garbage Record (CNM-052)"),
-        backgroundColor: Colors.brown,
-        foregroundColor: Colors.white,
+        elevation: 0,
+        backgroundColor: Colors.white,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
+          onPressed: () => context.pop(),
+        ),
+        title: const Text(
+          "Garbage Record",
+          style: TextStyle(
+            color: Colors.black,
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+            letterSpacing: -0.5,
+          ),
+        ),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         child: Form(
           key: _formKey,
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               TextFormField(
-                decoration: const InputDecoration(
+                style: const TextStyle(fontSize: 15),
+                decoration: InputDecoration(
                   labelText: "Posisi / Pelabuhan",
-                  border: OutlineInputBorder(),
+                  labelStyle: const TextStyle(color: Colors.grey),
+                  hintText: "ex: Batam Port",
+                  hintStyle: TextStyle(color: Colors.grey[400], fontSize: 13),
+                  prefixIcon: const Icon(
+                    Icons.location_on_outlined,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.black, width: 2),
+                  ),
                 ),
                 onSaved: (v) => _location = v!,
                 validator: (v) => v!.isEmpty ? 'Wajib diisi' : null,
               ),
               const SizedBox(height: 16),
+
               DropdownButtonFormField<String>(
                 value: _category,
-                decoration: const InputDecoration(
+                style: const TextStyle(fontSize: 15, color: Colors.black),
+                decoration: InputDecoration(
                   labelText: "Kategori Sampah",
-                  border: OutlineInputBorder(),
+                  labelStyle: const TextStyle(color: Colors.grey),
+                  prefixIcon: const Icon(
+                    Icons.category_outlined,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.black, width: 2),
+                  ),
                 ),
                 items:
                     [
@@ -99,11 +168,31 @@ class _GarbageFormScreenState extends State<GarbageFormScreen> {
                 onChanged: (v) => setState(() => _category = v!),
               ),
               const SizedBox(height: 16),
+
               DropdownButtonFormField<String>(
                 value: _action,
-                decoration: const InputDecoration(
+                style: const TextStyle(fontSize: 15, color: Colors.black),
+                decoration: InputDecoration(
                   labelText: "Tindakan",
-                  border: OutlineInputBorder(),
+                  labelStyle: const TextStyle(color: Colors.grey),
+                  prefixIcon: const Icon(
+                    Icons.recycling_outlined,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.black, width: 2),
+                  ),
                 ),
                 items:
                     [
@@ -130,36 +219,109 @@ class _GarbageFormScreenState extends State<GarbageFormScreen> {
                 onChanged: (v) => setState(() => _action = v!),
               ),
               const SizedBox(height: 16),
+
               TextFormField(
-                decoration: const InputDecoration(
-                  labelText: "Jumlah (m3)",
-                  border: OutlineInputBorder(),
+                style: const TextStyle(fontSize: 15),
+                decoration: InputDecoration(
+                  labelText: "Jumlah (m³)",
+                  labelStyle: const TextStyle(color: Colors.grey),
+                  hintText: "0.5",
+                  hintStyle: TextStyle(color: Colors.grey[400], fontSize: 13),
+                  prefixIcon: const Icon(
+                    Icons.straighten_outlined,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.black, width: 2),
+                  ),
                 ),
-                keyboardType: TextInputType.number,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 onSaved: (v) => _amount = double.tryParse(v ?? '0') ?? 0,
               ),
               const SizedBox(height: 16),
+
               TextFormField(
-                decoration: const InputDecoration(
+                style: const TextStyle(fontSize: 15),
+                decoration: InputDecoration(
                   labelText: "Keterangan Tambahan",
-                  border: OutlineInputBorder(),
+                  labelStyle: const TextStyle(color: Colors.grey),
+                  hintText: "Catatan opsional...",
+                  hintStyle: TextStyle(color: Colors.grey[400], fontSize: 13),
+                  prefixIcon: const Icon(
+                    Icons.note_outlined,
+                    color: Colors.black,
+                  ),
+                  filled: true,
+                  fillColor: Colors.grey[50],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide(color: Colors.grey[300]!),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: const BorderSide(color: Colors.black, width: 2),
+                  ),
                 ),
+                maxLines: 2,
                 onSaved: (v) => _remarks = v ?? '-',
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 32),
+
               SizedBox(
                 width: double.infinity,
-                height: 50,
-                child: ElevatedButton.icon(
+                height: 54,
+                child: ElevatedButton(
                   onPressed: _isLoading ? null : _handleSubmit,
-                  icon: const Icon(Icons.delete_outline),
-                  label: _isLoading
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text("SIMPAN LOG SAMPAH"),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.brown,
+                    backgroundColor: Colors.black,
                     foregroundColor: Colors.white,
+                    disabledBackgroundColor: Colors.grey[400],
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
+                  child: _isLoading
+                      ? const SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2.5,
+                          ),
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const [
+                            Icon(Icons.save_outlined, size: 22),
+                            SizedBox(width: 8),
+                            Text(
+                              "SIMPAN LOG SAMPAH",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 1,
+                              ),
+                            ),
+                          ],
+                        ),
                 ),
               ),
             ],
